@@ -61,4 +61,11 @@ public class ServiceStudent {
         }
     }
 
+    public List<Students> findByAddress(String location) {
+        return StudentRepo.findByAddress(location);
+    }
+
+    public List<Students> getByGenderAndAddress(String gender, String location) {
+        return StudentRepo.getByGenderAndAddress(gender,location);
+    }
 }

@@ -3,6 +3,7 @@ package com.example.CRUD_Student_DB.controller;
 import com.example.CRUD_Student_DB.model.Students;
 import com.example.CRUD_Student_DB.service.ServiceStudent;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.repository.query.Param;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -42,5 +43,15 @@ public class StudentController {
     public ResponseEntity getAllStudents(@PathVariable("id") Integer id){
         return ServStudent.getStudentsById(id);
 
+    }
+
+    @GetMapping("students/address/{address}")
+    public List<Students> findByAddress(@PathVariable("address") String location){
+       return ServStudent.findByAddress(location);
+    }
+
+    @PostMapping("students/getByGenderAndAddress")
+    public List<Students> getByGenderAndAddress(@RequestParam("gender") String gender, @RequestParam("address") String location){
+        return ServStudent.getByGenderAndAddress(gender,location);
     }
 }
